@@ -128,7 +128,7 @@ public class ChooseKeybindScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 int textX = getContentX() + 8;
                 int textY = getContentY() + (getContentHeight() - minecraft.font.lineHeight * 2 - 2) / 2;
 
@@ -137,7 +137,7 @@ public class ChooseKeybindScreen extends Screen {
                 graphics.text(minecraft.font, Component.translatable(keyMapping.getName()), textX, textY, 0xFFFFFFFF, true);
                 graphics.text(minecraft.font, keyMapping.getTranslatedKeyMessage(), textX, textY + minecraft.font.lineHeight + 2, 0xFFAAAAAA, true);
                 selectButton.setY(getContentY() + (getContentHeight() - selectButton.getHeight()) / 2);
-                selectButton.extractRenderState(graphics, mouseX, mouseY, a);
+                selectButton.extractRenderState(graphics);
             }
 
             @Override

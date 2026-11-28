@@ -2,10 +2,13 @@ package de.pr77pr77.clickguard.client.screens;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import de.pr77pr77.clickguard.client.ClickGuardClient;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
@@ -17,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -45,42 +49,66 @@ public class ItemFilterSelectScreen extends AbstractContainerScreen<ItemFilterMe
     }
 
     @Override
-    protected void slotClicked(final @Nullable Slot slot, int slotId, final int buttonNum, final @NonNull ContainerInput containerInput) {
+    protected void slotClicked(@Nullable SlotWidget slotWidget, int slotId, int buttonNum, @NonNull ContainerInput containerInput) {
         if (minecraft.player != null) {
             menu.clicked(slotId, buttonNum, containerInput, minecraft.player);
         }
     }
 
     @Override
-    public void extractBackground(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int x = (width - imageWidth) / 2;
         int yTop = (height - imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_BACKGROUND, x, yTop, 0.0F, 0.0F, imageWidth, menu.getRows() * 18 + 17, 256, 256);
-        graphics.fill(RenderPipelines.GUI, x + menu.lastSlot.x + 17, yTop + (menu.getRows() - 1) * 18 + 17,
+        graphics.blit(GuiPipeline.TEXTURED, INVENTORY_BACKGROUND, x, yTop, 0.0F, 0.0F, imageWidth, menu.getRows() * 18 + 17, 256, 256);
+        graphics.fill(x + menu.lastSlot.x + 17, yTop + (menu.getRows() - 1) * 18 + 17,
                 x + 169, yTop + menu.getRows() * 18 + 17, backgroundColor);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_BACKGROUND, x, yTop + menu.getRows() * 18 + 17, 0.0F, 126.0F, imageWidth, 96, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, INVENTORY_BACKGROUND, x, yTop + menu.getRows() * 18 + 17, 0.0F, 126.0F, imageWidth, 96, 256, 256);
     }
 
+
     @Override
-    protected @NonNull List<Component> getTooltipFromContainerItem(@NonNull ItemStack itemStack) {
-        if (hoveredSlot == null || !(hoveredSlot instanceof ItemFilterMenu.ItemFilterSlot)) {
-            return super.getTooltipFromContainerItem(itemStack);
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+
+        for (Slot slot : this.menu.slots) {
+            widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, new TooltipProvider(minecraft)));
         }
 
-        List<Component> tooltip = super.getTooltipFromContainerItem(itemStack);
-        tooltip.add((itemStack.getComponentsPatch().split().added().isEmpty() && itemStack.getMaxStackSize() <= 1) ?
-                Component.translatable("clickguard.filter.item.clickDelete") :
-                Component.translatable("clickguard.filter.item.clickActions"));
-        return tooltip;
+        this.setSlotWidgets(widgets);
     }
 
-    @Override
-    protected void extractTooltip(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY) {
-        if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot instanceof ItemFilterMenu.ItemFilterSlot) {
-            graphics.setTooltipForNextFrame(this.font, Component.translatable("clickguard.filter.item.putHere"), mouseX, mouseY);
-        } else {
-            super.extractTooltip(graphics, mouseX, mouseY);
+    protected static class TooltipProvider extends SlotWidget.TooltipProvider.WithDefaultFilledSlot {
+        private final Minecraft minecraft;
+
+        protected TooltipProvider(Minecraft minecraft) {
+            super(minecraft);
+            this.minecraft = minecraft;
+        }
+
+        @Override
+        public @NonNull Tooltip forFilledSlot(@NonNull Slot slot, @NonNull ItemStack itemStack) {
+            if (!(slot instanceof ItemFilterMenu.ItemFilterSlot)) {
+                return super.forFilledSlot(slot, itemStack);
+            }
+            List<Component> tooltip = Screen.getTooltipFromItem(minecraft, itemStack);
+            tooltip.add((itemStack.getComponentsPatch().split().added().isEmpty() && itemStack.getMaxStackSize() <= 1) ?
+                    Component.translatable("clickguard.filter.item.clickDelete") :
+                    Component.translatable("clickguard.filter.item.clickActions"));
+            return Tooltip.createForItem(tooltip, itemStack);
+        }
+
+        @Override
+        public @Nullable Tooltip forEmptySlot(@NonNull Slot slot) {
+            if (slot instanceof ItemFilterMenu.ItemFilterSlot) {
+                return Tooltip.create(Component.translatable("clickguard.filter.item.putHere"));
+            }
+            return super.forEmptySlot(slot);
+        }
+
+        @Override
+        public @Nullable Tooltip forSlot(@NonNull Slot slot) {
+            return super.forSlot(slot);
         }
     }
 

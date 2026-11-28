@@ -8,6 +8,7 @@ import de.pr77pr77.clickguard.client.widgets.IconSlider;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
@@ -15,8 +16,8 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -424,12 +425,12 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 if (innerButton) {
                     graphics.fill(getContentX(), getY(), getContentRight(), lastBoxEntry ? getContentBottom() : getY() + getHeight(), 0x44000000);
                 }
                 button.setY(getContentY());
-                button.extractRenderState(graphics, mouseX, mouseY, a);
+                button.extractRenderState(graphics);
             }
 
             @Override
@@ -470,7 +471,7 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentRight(), getContentBottom(), 0x44000000);
                 graphics.text(
                         minecraft.font,
@@ -481,7 +482,7 @@ public class EditPresetScreen extends Screen {
                         true
                 );
                 editBox.setY(getContentY() + 10 + 2);
-                editBox.extractRenderState(graphics, mouseX, mouseY, a);
+                editBox.extractRenderState(graphics);
             }
 
             @Override
@@ -714,11 +715,11 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentRight(), getContentBottom(), 0x44000000);
 
                 typeButton.setY(getContentY() + 2);
-                typeButton.extractRenderState(graphics, mouseX, mouseY, a);
+                typeButton.extractRenderState(graphics);
 
                 graphics.text(
                         minecraft.font,
@@ -729,7 +730,7 @@ public class EditPresetScreen extends Screen {
                         true
                 );
                 cpsEditBox.setY(getContentY() + 2 + 20 + 5 + 10);
-                cpsEditBox.extractRenderState(graphics, mouseX, mouseY, a);
+                cpsEditBox.extractRenderState(graphics);
 
                 graphics.text(
                         minecraft.font,
@@ -740,7 +741,7 @@ public class EditPresetScreen extends Screen {
                         true
                 );
                 intervalEditBox.setY(getContentY() + 2 + 20 + 5 + 10 + 20 + 5 + 10);
-                intervalEditBox.extractRenderState(graphics, mouseX, mouseY, a);
+                intervalEditBox.extractRenderState(graphics);
 
                 graphics.text(
                         minecraft.font,
@@ -751,10 +752,10 @@ public class EditPresetScreen extends Screen {
                         true
                 );
                 durationEditBox.setY(getContentY() + 2 + 20 + 5 + 10 + 20 + 5 + 10 + 20 + 5 + 10);
-                durationEditBox.extractRenderState(graphics, mouseX, mouseY, a);
+                durationEditBox.extractRenderState(graphics);
 
                 firstClickMomentButton.setY(getContentY() + 2 + 20 + 5 + 10 + 20 + 5 + 10 + 20 + 5 + 10 + 20 + 5);
-                firstClickMomentButton.extractRenderState(graphics, mouseX, mouseY, a);
+                firstClickMomentButton.extractRenderState(graphics);
             }
 
             @Override
@@ -811,7 +812,7 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentRight(), getContentBottom(), 0x44000000);
                 graphics.text(
                         minecraft.font,
@@ -823,17 +824,17 @@ public class EditPresetScreen extends Screen {
                 );
 
                 checkboxEntities.setY(getContentY() + 2 + minecraft.font.lineHeight + 2);
-                checkboxEntities.extractContents(graphics, mouseX, mouseY, a);
+                checkboxEntities.extractContents(graphics);
 
                 checkboxBlocks.setY(checkboxEntities.getBottom() + 2);
-                checkboxBlocks.extractContents(graphics, mouseX, mouseY, a);
+                checkboxBlocks.extractContents(graphics);
 
 
                 mainHandItemSelections.setPosition(getContentX() + 2, checkboxBlocks.getBottom() + 2);
-                mainHandItemSelections.extractRenderState(graphics, mouseX, mouseY, a);
+                mainHandItemSelections.extractRenderState(graphics);
 
                 offHandItemSelections.setPosition(getContentX() + 2, mainHandItemSelections.getBottom() + 2);
-                offHandItemSelections.extractRenderState(graphics, mouseX, mouseY, a);
+                offHandItemSelections.extractRenderState(graphics);
             }
 
             @Override
@@ -887,9 +888,9 @@ public class EditPresetScreen extends Screen {
                 }
 
                 @Override
-                protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+                protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
                     label.setY(getY() + (ItemSelectionList.ITEM_HEIGHT - label.getHeight()) / 2 + 1); // +1 because the texture has one transparent row.
-                    label.extractRenderState(graphics, mouseX, mouseY, a);
+                    label.extractRenderState(graphics);
 
                     boolean tooltipSet = false;
                     int baseX = label.getRight() + 2;
@@ -904,11 +905,11 @@ public class EditPresetScreen extends Screen {
                         }
                         if (itemIndex == 0) {
                             // No cropping:
-                            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("hud/hotbar_offhand_left"),
+                            graphics.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("hud/hotbar_offhand_left"),
                                     itemX - 1, getY(),
                                     29, 24);
                         } else {
-                            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("hud/hotbar_offhand_left"),
+                            graphics.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("hud/hotbar_offhand_left"),
                                     29, 24,
                                     1, 0, // Crop one pixel on the left
                                     itemX, getY(),
@@ -916,27 +917,29 @@ public class EditPresetScreen extends Screen {
                         }
                         graphics.item(items.get(itemIndex), itemX + 2, getY() + 4, 0);
                         graphics.itemDecorations(minecraft.font, items.get(itemIndex), itemX + 2, getY() + 4);
-                        if (isHovered() && mouseX <= itemX + ITEM_WIDTH && mouseX >= itemX && mouseY <= getBottom() && mouseY >= getY()) {
+                        if (isHovered() && graphics.mouseX() <= itemX + ITEM_WIDTH && graphics.mouseX() >= itemX && graphics.mouseY() <= getBottom() && graphics.mouseY() >= getY()) {
                             List<Component> tooltipList = new ArrayList<>(getTooltipFromItem(minecraft, items.get(itemIndex)));
                             tooltipList.add(Component.translatable("clickguard.filter.item.clickToEdit"));
-                            graphics.setTooltipForNextFrame(minecraft.font, tooltipList,
-                                    items.get(itemIndex).getTooltipImage(), mouseX, mouseY,
-                                    items.get(itemIndex).get(DataComponents.TOOLTIP_STYLE), true);
+
+                            graphics.setTooltipForNextFrame(minecraft.font, Tooltip.createForItem(tooltipList, items.get(itemIndex)).toCharSequence(minecraft),
+                                    items.get(itemIndex).getTooltipImage(), DefaultTooltipPositioner.INSTANCE,
+                                    graphics.mouseX(), graphics.mouseY(), true,
+                                    items.get(itemIndex).get(DataComponents.TOOLTIP_STYLE), 0);
                             tooltipSet = true;
                         }
                     }
 
                     if (items.isEmpty()) {
-                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("hud/hotbar_offhand_left"),
+                        graphics.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("hud/hotbar_offhand_left"),
                                 baseX, getY(),
                                 29, 24);
                         if (isHovered()) {
                             graphics.setTooltipForNextFrame(minecraft.font, Component.translatable("clickguard.filter.item.clickToSetUp"),
-                                    mouseX, mouseY);
+                                    graphics.mouseX(), graphics.mouseY());
                         }
                     } else if (isHovered() && !tooltipSet) {
                         graphics.setTooltipForNextFrame(minecraft.font, Component.translatable("clickguard.filter.item.clickToEdit"),
-                                mouseX, mouseY);
+                                graphics.mouseX(), graphics.mouseY());
                     }
 
                     if (isHovered()) {
@@ -965,7 +968,7 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentRight(), getY() + getHeight(), 0x44000000);
                 graphics.text(
                         minecraft.font,
@@ -1021,7 +1024,7 @@ public class EditPresetScreen extends Screen {
                 checkboxLeave.setWidth(checkboxesWidth);
             }
 
-            public void extractBase(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, int checkboxesY) {
+            public void extractBase(@NonNull GuiGraphicsExtractor graphics, int checkboxesY) {
                 // General box, together with other
                 graphics.fill(getContentX(), getY(), getContentRight(), lastActionEntry ? getContentBottom() : getY() + getHeight(), 0x44000000);
                 // Own box:
@@ -1036,13 +1039,13 @@ public class EditPresetScreen extends Screen {
                 );
 
                 checkboxStopClicker.setY(checkboxesY);
-                checkboxStopClicker.extractContents(graphics, mouseX, mouseY, a);
+                checkboxStopClicker.extractContents(graphics);
 
                 checkboxNotification.setY(checkboxesY);
-                checkboxNotification.extractContents(graphics, mouseX, mouseY, a);
+                checkboxNotification.extractContents(graphics);
 
                 checkboxLeave.setY(checkboxesY);
-                checkboxLeave.extractContents(graphics, mouseX, mouseY, a);
+                checkboxLeave.extractContents(graphics);
             }
         }
 
@@ -1057,8 +1060,8 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-                extractBase(graphics, mouseX, mouseY, a, getContentY() + 2 + minecraft.font.lineHeight + 2);
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+                extractBase(graphics, getContentY() + 2 + minecraft.font.lineHeight + 2);
             }
 
             @Override
@@ -1118,11 +1121,11 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-                extractBase(graphics, mouseX, mouseY, a, getContentY() + 2 + minecraft.font.lineHeight + 2 + slider.getHeight() + 2);
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+                extractBase(graphics, getContentY() + 2 + minecraft.font.lineHeight + 2 + slider.getHeight() + 2);
 
                 slider.setY(getContentY() + 2 + minecraft.font.lineHeight + 2);
-                slider.extractRenderState(graphics, mouseX, mouseY, a);
+                slider.extractRenderState(graphics);
             }
 
             @Override
@@ -1158,11 +1161,11 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-                extractBase(graphics, mouseX, mouseY, a, getContentY() + 2 + minecraft.font.lineHeight + 2 + slider.getHeight() + 2);
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+                extractBase(graphics, getContentY() + 2 + minecraft.font.lineHeight + 2 + slider.getHeight() + 2);
 
                 slider.setY(getContentY() + 2 + minecraft.font.lineHeight + 2);
-                slider.extractRenderState(graphics, mouseX, mouseY, a);
+                slider.extractRenderState(graphics);
             }
 
             @Override
@@ -1222,11 +1225,11 @@ public class EditPresetScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-                extractBase(graphics, mouseX, mouseY, a, getContentY() + 2 + minecraft.font.lineHeight + 2 + waitTimeEditBox.getHeight() + 2);
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+                extractBase(graphics, getContentY() + 2 + minecraft.font.lineHeight + 2 + waitTimeEditBox.getHeight() + 2);
 
                 waitTimeEditBox.setY(getContentY() + 2 + minecraft.font.lineHeight + 2);
-                waitTimeEditBox.extractRenderState(graphics, mouseX, mouseY, a);
+                waitTimeEditBox.extractRenderState(graphics);
             }
 
             @Override

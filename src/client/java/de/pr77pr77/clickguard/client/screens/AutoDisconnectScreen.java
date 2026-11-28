@@ -5,11 +5,11 @@ import de.pr77pr77.clickguard.client.ConfigManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.CommonColors;
@@ -89,10 +89,10 @@ public class AutoDisconnectScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
-        boolean isHovered = isMouseOverTitle(mouseX, mouseY);
+        boolean isHovered = isMouseOverTitle(graphics.mouseX(), graphics.mouseY());
 
         float target = isHovered ? TARGET_OFFSET : 0f;
         titleOffsetY += (target - titleOffsetY) * 0.15f; // simple lerp/easing
@@ -104,7 +104,7 @@ public class AutoDisconnectScreen extends Screen {
             graphics.centeredText(font, Component.translatable("clickguard.autoDisconnectScreen.hiddenText." + (hoverTriggerCount + 1)), width / 2, titleBaseY + TITLE_HEIGHT - 20, CommonColors.TEXT_GRAY);
         }
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, id("textures/gui/title/clickguard.png"), titleX, titleY, 0, 0, TITLE_WIDTH, TITLE_HEIGHT, TITLE_WIDTH, TITLE_HEIGHT);
+        graphics.blit(GuiPipeline.TEXTURED, id("textures/gui/title/clickguard.png"), titleX, titleY, 0, 0, TITLE_WIDTH, TITLE_HEIGHT, TITLE_WIDTH, TITLE_HEIGHT);
 
         if (isHovered && titleOffsetY < TARGET_OFFSET * 0.20f && !wasHoveredLastFrame) {
             hoverTriggerCount = (hoverTriggerCount + 1) % TEXTS_COUNT; // Looping

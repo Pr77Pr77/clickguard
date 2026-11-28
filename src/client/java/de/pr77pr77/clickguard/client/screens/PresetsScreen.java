@@ -150,9 +150,9 @@ public class PresetsScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 button.setY(getContentY());
-                button.extractRenderState(graphics, mouseX, mouseY, a);
+                button.extractRenderState(graphics);
             }
 
             @Override
@@ -236,7 +236,7 @@ public class PresetsScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentX() + getContentWidth(), getContentY() + getContentHeight(), 0x44000000);
 
                 deleteButton.setY(getContentYMiddle() - 10);
@@ -246,12 +246,12 @@ public class PresetsScreen extends Screen {
                 name.setY(getContentY() + 4);
                 keybindAndBriefOptions.setY(name.getBottom());
 
-                deleteButton.extractRenderState(graphics, mouseX, mouseY, a);
-                editButton.extractRenderState(graphics, mouseX, mouseY, a);
-                enableButton.extractRenderState(graphics, mouseX, mouseY, a);
+                deleteButton.extractRenderState(graphics);
+                editButton.extractRenderState(graphics);
+                enableButton.extractRenderState(graphics);
 
-                name.extractRenderState(graphics, mouseX, mouseY, a);
-                keybindAndBriefOptions.extractRenderState(graphics, mouseX, mouseY, a);
+                name.extractRenderState(graphics);
+                keybindAndBriefOptions.extractRenderState(graphics);
             }
 
             @Override

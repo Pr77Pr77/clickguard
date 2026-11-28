@@ -1,11 +1,11 @@
 package de.pr77pr77.clickguard.client.widgets;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.resources.Identifier;
@@ -60,22 +60,22 @@ public class IconSlider extends AbstractSliderButton {
     }
 
     @Override
-    public void extractWidgetRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getSprite(), getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
+    public void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, getSprite(), getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
         for (int iconIndex = 0; iconIndex < this.maxShownPoints / 2; ++iconIndex) {
             // Always render the empty icon below:
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprites.empty,
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprites.empty,
                     getX() + HANDLE_HALF_WIDTH + iconIndex * (SPRITE_SIZE - 1),
                     getY() + (getHeight() - SPRITE_SIZE) / 2,
                     SPRITE_SIZE, SPRITE_SIZE);
 
             if (iconIndex < selectedPoints / 2) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprites.full,
+                graphics.blitSprite(GuiPipeline.TEXTURED, sprites.full,
                         getX() + HANDLE_HALF_WIDTH + iconIndex * (SPRITE_SIZE - 1),
                         getY() + (getHeight() - SPRITE_SIZE) / 2,
                         SPRITE_SIZE, SPRITE_SIZE);
             } else if (iconIndex < (selectedPoints / 2 + selectedPoints % 2)) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprites.half,
+                graphics.blitSprite(GuiPipeline.TEXTURED, sprites.half,
                         getX() + HANDLE_HALF_WIDTH + iconIndex * (SPRITE_SIZE - 1),
                         getY() + (getHeight() - SPRITE_SIZE) / 2,
                         SPRITE_SIZE, SPRITE_SIZE);
@@ -89,7 +89,7 @@ public class IconSlider extends AbstractSliderButton {
         int spriteX = this.getX() + (int) (this.value * (double) (this.width - HANDLE_WIDTH));
 
         // Top:
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        graphics.blitSprite(GuiPipeline.TEXTURED,
                 !this.isActive() || !this.isHovered && !this.canChangeValue ? HANDLE_SPRITE : HANDLE_HIGHLIGHTED_SPRITE,
                 spriteX, this.getY(), HANDLE_WIDTH, HANDLE_HEIGHT, ARGB.white(this.alpha));
 
@@ -103,7 +103,7 @@ public class IconSlider extends AbstractSliderButton {
         graphics.pose().scale(-1f, -1f);
         graphics.pose().translate(-centerX, -centerY);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        graphics.blitSprite(GuiPipeline.TEXTURED,
                 !this.isActive() || !this.isHovered && !this.canChangeValue ? HANDLE_SPRITE : HANDLE_HIGHLIGHTED_SPRITE,
                 spriteX, spriteY, HANDLE_WIDTH, HANDLE_HEIGHT, ARGB.white(this.alpha));
 

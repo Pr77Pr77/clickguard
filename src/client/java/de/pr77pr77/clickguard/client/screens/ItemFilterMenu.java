@@ -44,6 +44,7 @@ public class ItemFilterMenu extends AbstractContainerMenu {
     void updateSlots() {
         if (getRows() != initialRows && Minecraft.getInstance().player != null && Minecraft.getInstance().gui.screen() instanceof ItemFilterSelectScreen oldScreen) {
             Minecraft.getInstance().gui.setScreen(new ItemFilterSelectScreen(Minecraft.getInstance().player, items, oldScreen.parent));
+            return;
         }
         slots.removeIf(slot -> (slot instanceof ItemFilterSlot));
         for (int y = 0; y < getRows(); ++y) {
@@ -52,6 +53,9 @@ public class ItemFilterMenu extends AbstractContainerMenu {
                 lastSlot = new ItemFilterSlot(selectionContainer, x + y * 9, 8 + x * 18, 18 + y * 18);
                 this.addSlot(lastSlot);
             }
+        }
+        if (Minecraft.getInstance().gui.screen() instanceof ItemFilterSelectScreen screen) {
+            screen.updateSlotWidgets();
         }
     }
 
@@ -155,7 +159,7 @@ public class ItemFilterMenu extends AbstractContainerMenu {
 
     public static class ItemFilterSlot extends Slot {
         public ItemFilterSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Section.INPUT);
         }
     }
 }

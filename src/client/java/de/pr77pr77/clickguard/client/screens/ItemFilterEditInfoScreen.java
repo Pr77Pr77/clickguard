@@ -114,11 +114,11 @@ public class ItemFilterEditInfoScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentX() + getContentWidth(), getContentY() + getContentHeight(), 0x44000000);
                 for (AbstractWidget widget : widgets) {
                     widget.setY(getContentYMiddle() - widget.getHeight() / 2);
-                    widget.extractRenderState(graphics, mouseX, mouseY, a);
+                    widget.extractRenderState(graphics);
                 }
             }
         }

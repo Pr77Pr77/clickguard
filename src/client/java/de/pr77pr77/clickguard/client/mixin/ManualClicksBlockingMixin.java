@@ -5,6 +5,7 @@ import de.pr77pr77.clickguard.client.HUD;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -38,7 +39,7 @@ public class ManualClicksBlockingMixin {
                     operation.accept(keyMapping);
                 } else if (HUD.warningStartTime < 0 && !configManager.data.allowClickingWhenEnabled) {
                     Minecraft.getInstance().getSoundManager().play(
-                            SimpleSoundInstance.forUI(SoundEvents.VILLAGER_NO, 1.0F, 1.0F)
+                            SimpleSoundInstance.forUI(Holder.direct(SoundEvents.VILLAGER_NO), 1.0F, 1.0F)
                     );
                     HUD.triggerWarning();
                 }

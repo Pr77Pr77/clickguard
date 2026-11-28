@@ -1,6 +1,5 @@
 package de.pr77pr77.clickguard.client;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -11,7 +10,7 @@ import net.minecraft.util.Util;
 import static de.pr77pr77.clickguard.client.ClickGuardClient.*;
 
 public class HUD {
-    public static void renderClickerHud(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
+    public static void renderClickerHud(GuiGraphicsExtractor graphics) {
         if (!autoClickingEnabled && autoStoppedInfo == null) {
             return;
         }

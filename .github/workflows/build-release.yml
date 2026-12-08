@@ -48,3 +48,5 @@ jobs:
             26.4
           java: |
             >=25
+
+          fail-mode: skip # temporarily, because CF doesn't have 26.4 yet...
